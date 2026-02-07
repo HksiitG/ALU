@@ -1,0 +1,26 @@
+module alu_8bit (
+    input  [7:0] A, B,
+    input  [2:0] sel,
+    output reg [7:0] Y,
+    output reg carry,
+    output zero
+);
+
+always @(*) begin
+    carry = 0;
+    case (sel)
+        3'b000: {carry, Y} = A + B;      // ADD
+        3'b001: {carry, Y} = A - B;      // SUB
+        3'b010: Y = A & B;               // AND
+        3'b011: Y = A | B;               // OR
+        3'b100: Y = A ^ B;               // XOR
+        3'b101: Y = A << 1;              // SHIFT LEFT
+        3'b110: Y = A >> 1;              // SHIFT RIGHT
+        3'b111: Y = (A > B) ? 8'd1 : 8'd0; // COMPARE
+        default: Y = 8'd0;
+    endcase
+end
+
+assign zero = (Y == 8'd0);
+
+endmodule
